@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class HomeCard extends Model
+{
+    use HasFactory;
+
+    protected $table = 'home_cards';
+
+    protected $fillable = ['title', 'subtitle', 'image', 'link', 'featured', 'sort_order', 'status'];
+
+    protected $casts = ['status' => 'boolean'];
+
+    public function scopeActive(Builder $q): Builder
+    {
+        return $q->where('status', true);
+    }
+
+    public function scopeOrdered(Builder $q): Builder
+    {
+        return $q->orderBy('sort_order')->orderBy('id');
+    }
+}
