@@ -42,9 +42,7 @@ php artisan serve
 ### Logins
 
 | Panel    | URL              | Email                        | Password        |
-|----------|------------------|------------------------------|-----------------|
-| Admin    | `/admin/login`   | `admin@goonvacations.in`     | `Admin@12345`   |
-| Customer | `/login`         | `customer@goonvacations.in`  | `Customer@123`  |
+
 
 Change both immediately on a live server.
 
